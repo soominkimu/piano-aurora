@@ -1,0 +1,27 @@
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: #07060f; color: #f4f2ff; font-family: system-ui, sans-serif; overflow: hidden; }
+.app { height: 100dvh; display: flex; flex-direction: column; gap: 8px; transition: background-color 1.5s;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+header { text-align: center; }
+h1 { font: 600 clamp(28px, 7vw, 44px) Georgia, serif; }
+header p { opacity: .65; font-size: 13px; min-height: 18px; }
+canvas { display: block; width: 100%; }
+.visualizer { flex: 1; min-height: 0; }
+.keyboard { height: clamp(100px, 18dvh, 210px); flex-shrink: 0; }
+.staff { height: clamp(200px, 32dvh, 360px); flex-shrink: 0; background: #faf7ee; border-radius: 12px; }
+header p.chord { opacity: 1; font: 600 24px Georgia, serif; min-height: 30px; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+button, .file { font: inherit; font-size: 14px; color: inherit; background: #ffffff1a; border: 1px solid #ffffff33; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+button.primary { background: #7357d9; }
+button:focus-visible, .file:focus-within { outline: 2px solid #ffe36e; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.error { color: #ffb26b; text-align: center; font-size: 13px; }
+@media (max-height: 600px) {
+  .app { gap: 4px; }
+  h1 { font-size: 22px; }
+  header p.chord { font-size: 17px; min-height: 0; }
+  .keyboard { height: 22dvh; }
+  .staff { height: 30dvh; }
+  button, .file { padding: 5px 12px; font-size: 12px; }
+}
