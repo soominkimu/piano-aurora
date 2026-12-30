@@ -4,24 +4,36 @@ body { background: #07060f; color: #f4f2ff; font-family: system-ui, sans-serif; 
 .app { height: 100dvh; display: flex; flex-direction: column; gap: 8px; transition: background-color 1.5s;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
 header { text-align: center; }
-h1 { font: 600 clamp(28px, 7vw, 44px) Georgia, serif; }
-header p { opacity: .65; font-size: 13px; min-height: 18px; }
+h1 { font: 600 clamp(22px, 6.5vw, 34px) Georgia, serif; white-space: nowrap; line-height: 1.25; }
+h1 .chord { margin-left: 14px; color: #ffe36e; }
+header p { opacity: .7; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 canvas { display: block; width: 100%; }
 .visualizer { flex: 1; min-height: 0; }
 .keyboard { height: clamp(100px, 18dvh, 210px); flex-shrink: 0; }
+.score { flex-shrink: 0; }
+.score[hidden] { display: none; }
 .staff { height: clamp(200px, 32dvh, 360px); flex-shrink: 0; background: #faf7ee; border-radius: 12px; }
-header p.chord { opacity: 1; font: 600 24px Georgia, serif; min-height: 30px; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-button, .file { font: inherit; font-size: 14px; color: inherit; background: #ffffff1a; border: 1px solid #ffffff33; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+nav { display: flex; justify-content: center; gap: clamp(4px, 1.4vw, 8px); }
+button, .file { font: inherit; font-size: clamp(12px, 3.5vw, 14px); color: inherit; background: #ffffff1a; border: 1px solid #ffffff33; border-radius: 999px; padding: 10px clamp(6px, 2vw, 16px); white-space: nowrap; cursor: pointer; }
 button.primary { background: #7357d9; }
+button.on { background: #ffffff40; border-color: #ffe36e; }
 button:focus-visible, .file:focus-within { outline: 2px solid #ffe36e; }
 .file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .error { color: #ffb26b; text-align: center; font-size: 13px; }
+/* Phones held upright: give the visuals more room. */
+@media (max-width: 600px) {
+  .keyboard { height: 13dvh; }
+  .staff { height: 25dvh; }
+}
+/* Phones held sideways. */
 @media (max-height: 600px) {
   .app { gap: 4px; }
-  h1 { font-size: 22px; }
-  header p.chord { font-size: 17px; min-height: 0; }
+  h1 { font-size: 20px; }
+  header p { font-size: 11px; }
   .keyboard { height: 22dvh; }
   .staff { height: 30dvh; }
-  button, .file { padding: 5px 12px; font-size: 12px; }
+  button, .file { padding-block: 5px; font-size: 12px; }
 }
+button.visualizer { position: relative; display: block; width: 100%; padding: 0; background: none; border: 0; border-radius: 12px; overflow: hidden; }
+.visualizer canvas { position: absolute; inset: 0; height: 100%; }
+.visualizer span { position: absolute; top: 6px; right: 6px; font-size: 12px; background: #0008; border: 1px solid #ffffff33; border-radius: 999px; padding: 3px 10px; }

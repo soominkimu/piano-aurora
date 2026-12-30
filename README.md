@@ -27,6 +27,9 @@ Replace the files, then reload the page twice (the first reload fetches the new 
 The score runs about 1.2 s behind (`DELAY` in `src/score/engrave.ts`). It has no bar lines, rests or ties.
 Chords recognised: major, minor, 7, m7, maj7, dim, sus2, sus4, m7b5, dim7, aug, and slash chords.
 
+## Visual styles
+Tap the visual area to switch: Aurora, Bars, Starry night, Fireworks, Bloom. Add your own in `src/visuals`.
+
 ## Keyboard
 Shows what the app hears, about 0.1 s behind. With the sustain pedal, keys stay down while the string
 is still audible. Low bass and dense chords are the least reliable.

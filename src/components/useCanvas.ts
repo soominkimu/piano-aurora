@@ -11,7 +11,7 @@ export function useCanvas(draw: Draw) {
     let frame = 0;
     const loop = (t: number) => {
       const canvas = ref.current, c = canvas?.getContext('2d');
-      if (canvas && c) {
+      if (canvas && c && canvas.clientWidth && canvas.clientHeight) {
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
